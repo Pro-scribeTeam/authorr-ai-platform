@@ -1,0 +1,1078 @@
+
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AUTHORR AI - Dashboard</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <style>
+            /* Authorr AI Brand Colors and Essential Styles */
+            :root {
+              --brand-cyan: #78e3fe;
+              --brand-cyan-hover: #5dd8fc;
+              --brand-silver: #C0C0C0;
+              --brand-silver-glow: 0 0 10px rgba(192, 192, 192, 0.8), 0 0 20px rgba(192, 192, 192, 0.4);
+              --brand-cyan-glow: 0 0 15px rgba(120, 227, 254, 0.6), 0 0 30px rgba(120, 227, 254, 0.3);
+              --brand-cyan-gradient: linear-gradient(135deg, #78e3fe, #5dd8fc);
+            }
+            
+            /* Light Theme */
+            .light-theme {
+              --bg-primary: #ffffff;
+              --bg-secondary: #f8fafc;
+              --bg-tertiary: #f1f5f9;
+              --text-primary: #78e3fe;
+              --text-secondary: #4a5568;
+              --border-color: #e2e8f0;
+              background-color: #ffffff !important;
+              color: #78e3fe !important;
+            }
+            
+            /* Dark Theme */
+            .dark-theme {
+              --bg-primary: #1a1a1a;
+              --bg-secondary: #2d2d2d;
+              --bg-tertiary: #374151;
+              --text-primary: #ffffff;
+              --text-secondary: #d1d5db;
+              --border-color: #4b5563;
+              background-color: #1a1a1a !important;
+              color: #ffffff !important;
+            }
+            
+            /* Logo Styles */
+            .logo-image {
+              width: 6rem;
+              height: 6rem;
+              filter: drop-shadow(0 0 15px rgba(120, 227, 254, 0.6));
+              transition: all 0.3s ease;
+              animation: logoPulse 2s ease-in-out infinite alternate;
+            }
+            
+            @keyframes logoPulse {
+              0% { filter: drop-shadow(0 0 15px rgba(120, 227, 254, 0.6)); }
+              100% { filter: drop-shadow(0 0 25px rgba(120, 227, 254, 0.9)); }
+            }
+            
+            /* Brand Text */
+            .authorr-brand-text {
+              background: var(--brand-cyan-gradient);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              text-shadow: var(--brand-cyan-glow);
+            }
+            
+            .iridescent-gold {
+              background: linear-gradient(45deg, #ffd700, #ffed4e, #ffc107, #ff8f00, #ffd700);
+              background-size: 400% 400%;
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              animation: iridescent-shift 3s ease-in-out infinite;
+            }
+            
+            @keyframes iridescent-shift {
+              0%, 100% { background-position: 0% 50%; }
+              50% { background-position: 100% 50%; }
+            }
+            
+            /* Navigation Styles */
+            .nav-link {
+              color: #ffffff !important;
+              text-decoration: none;
+              padding: 0.5rem 1rem;
+              border-radius: 0.375rem;
+              transition: all 0.3s ease;
+              border: 2px solid var(--brand-cyan);
+              background: rgba(0, 0, 0, 0.3);
+              font-weight: 600;
+            }
+            
+            .light-theme .nav-link {
+              color: #78e3fe !important;
+              background: rgba(120, 227, 254, 0.1) !important;
+              border-color: #78e3fe !important;
+            }
+            
+            .nav-link:hover {
+              background: rgba(120, 227, 254, 0.2);
+              box-shadow: var(--brand-cyan-glow);
+            }
+            
+            .nav-link.active {
+              background: rgba(120, 227, 254, 0.3);
+              box-shadow: var(--brand-cyan-glow);
+            }
+            
+            /* Theme Toggle */
+            .theme-toggle {
+              position: relative;
+              display: inline-block;
+              width: 60px;
+              height: 30px;
+              background: linear-gradient(135deg, #4a5568, #2d3748);
+              border-radius: 15px;
+              border: 2px solid var(--brand-silver);
+              cursor: pointer;
+              transition: all 0.3s ease;
+              box-shadow: var(--brand-silver-glow);
+            }
+            
+            .theme-toggle-slider {
+              position: absolute;
+              top: 2px;
+              left: 2px;
+              width: 24px;
+              height: 24px;
+              background: var(--brand-cyan-gradient);
+              border-radius: 50%;
+              transition: all 0.3s ease;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 12px;
+            }
+            
+            .theme-toggle.light .theme-toggle-slider {
+              transform: translateX(30px);
+              background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            }
+            
+            /* Header Styles */
+            .authorr-header {
+              background: linear-gradient(135deg, #1a1a1a, #000000);
+              border-bottom: 2px solid rgba(120, 227, 254, 0.4);
+            }
+            
+            .light-theme .authorr-header {
+              background: linear-gradient(135deg, #e5e7eb, #f3f4f6) !important;
+              border-bottom-color: rgba(120, 227, 254, 0.3) !important;
+            }
+            
+            /* Card Styles */
+            .card-glow {
+              box-shadow: 0 0 15px rgba(120, 227, 254, 0.15), 0 4px 20px -5px rgba(0, 0, 0, 0.2);
+              border: 1px solid rgba(120, 227, 254, 0.25);
+              transition: all 0.3s ease;
+            }
+            
+            .light-theme .card-glow {
+              background: #e5e7eb !important;
+              border-color: rgba(120, 227, 254, 0.2) !important;
+              box-shadow: 0 0 10px rgba(120, 227, 254, 0.08), 0 2px 15px -3px rgba(120, 227, 254, 0.06) !important;
+            }
+            
+            /* Text Colors */
+            .text-cyan-glow {
+              color: var(--brand-cyan) !important;
+              text-shadow: var(--brand-cyan-glow);
+            }
+            
+            h1, h2, h3, h4, h5, h6, .font-bold {
+              color: var(--brand-cyan) !important;
+              text-shadow: var(--brand-silver-glow);
+            }
+            
+            .light-theme h1, .light-theme h2, .light-theme h3, .light-theme h4, 
+            .light-theme h5, .light-theme h6, .light-theme .font-bold {
+              color: #78e3fe !important;
+              text-shadow: 0 0 10px rgba(120, 227, 254, 0.3);
+            }
+            
+            /* Light mode text colors */
+            .light-theme .text-white {
+              color: #78e3fe !important;
+            }
+            
+            .light-theme .text-gray-300 {
+              color: #4a5568 !important;
+            }
+            
+            .light-theme .text-gray-400 {
+              color: #6b7280 !important;
+            }
+            
+            .light-theme .bg-gray-800 {
+              background-color: #e5e7eb !important;
+              border-color: #d1d5db !important;
+            }
+            
+            .light-theme .bg-gray-700 {
+              background-color: #f3f4f6 !important;
+              border-color: #d1d5db !important;
+            }
+            
+            .light-theme .border-gray-600,
+            .light-theme .border-gray-700 {
+              border-color: #e2e8f0 !important;
+            }
+            
+            /* Button Styles */
+            .btn-glow {
+              box-shadow: 0 0 20px rgba(120, 227, 254, 0.4);
+              transition: all 0.3s ease;
+            }
+            
+            .btn-glow:hover {
+              box-shadow: 0 0 30px rgba(120, 227, 254, 0.6);
+              transform: translateY(-1px);
+            }
+            
+            /* Critical Form Field Styles - Inline to ensure visibility */
+            .form-field-glow {
+                border: 2px solid rgba(192, 192, 192, 0.2) !important;
+                box-shadow: 0 0 6px rgba(192, 192, 192, 0.4), 0 0 12px rgba(192, 192, 192, 0.2) !important;
+                transition: all 0.3s ease !important;
+                background: #4a5568 !important;
+                color: #ffffff !important;
+            }
+            
+            .form-field-glow:focus {
+                border-color: #78e3fe !important;
+                box-shadow: 0 0 8px rgba(120, 227, 254, 0.4), 0 0 16px rgba(120, 227, 254, 0.2), 0 0 6px rgba(192, 192, 192, 0.4) !important;
+                background: #4a5568 !important;
+                color: #ffffff !important;
+            }
+            
+            .form-field-glow:hover {
+                border-color: rgba(192, 192, 192, 0.4) !important;
+                box-shadow: 0 0 8px rgba(192, 192, 192, 0.4), 0 0 16px rgba(192, 192, 192, 0.2) !important;
+                background: #4a5568 !important;
+                color: #ffffff !important;
+            }
+            
+            /* Force all form fields to have white text on dark gray background */
+            input.form-field-glow,
+            select.form-field-glow, 
+            textarea.form-field-glow {
+                background: #4a5568 !important;
+                color: #ffffff !important;
+            }
+            
+            /* Form field placeholders */
+            .form-field-glow::placeholder {
+                color: #cbd5e0 !important;
+                opacity: 0.7 !important;
+            }
+            
+            /* Override any theme-based coloring */
+            .dark-theme .form-field-glow {
+                background: #4a5568 !important;
+                color: #ffffff !important;
+            }
+            
+            .dark-theme .form-field-glow::placeholder {
+                color: #cbd5e0 !important;
+            }
+            
+            /* Light Mode Form Field Overrides */
+            .light-theme .form-field-glow {
+                background: #ffffff !important;
+                color: #78e3fe !important;
+                border-color: rgba(120, 227, 254, 0.3) !important;
+                box-shadow: 0 0 10px rgba(120, 227, 254, 0.2) !important;
+            }
+            
+            .light-theme .form-field-glow:focus {
+                background: #ffffff !important;
+                color: #78e3fe !important;
+                border-color: #78e3fe !important;
+                box-shadow: 0 0 15px rgba(120, 227, 254, 0.4), 0 0 30px rgba(120, 227, 254, 0.1) !important;
+            }
+            
+            .light-theme .form-field-glow::placeholder {
+                color: rgba(120, 227, 254, 0.6) !important;
+            }
+        </style>
+    </head>
+    <body class="bg-gray-900 text-white min-h-screen">
+        <!-- Header -->
+        <header class="authorr-header p-4">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="logo-container">
+                        <img src="https://page.gensparksite.com/v1/base64_upload/6a18a03a0473af4977f9af6b7e149097" 
+                             alt="Authorr AI" 
+                             class="logo-image h-12 w-auto">
+                    </div>
+                    <div class="brand-text">
+                        <h1 class="text-3xl font-bold authorr-brand-text">AUTHORR AI</h1>
+                        <p class="text-xs font-bold iridescent-gold">ADVANCED NARRATION PLATFORM</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <nav class="flex space-x-6">
+                        <a href="/" class="nav-link active">
+                            <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                        </a>
+                        <a href="/workspace" class="nav-link ">
+                            <i class="fas fa-pencil-alt mr-2"></i>Workspace
+                        </a>
+                        <a href="/narration" class="nav-link ">
+                            <i class="fas fa-microphone mr-2"></i>Narration
+                        </a>
+                        <a href="/export" class="nav-link ">
+                            <i class="fas fa-download mr-2"></i>Export
+                        </a>
+                        <a href="/config" class="nav-link ">
+                            <i class="fas fa-cog mr-2"></i>Config
+                        </a>
+                    </nav>
+                    
+                    <!-- Light/Dark Mode Toggle -->
+                    <div class="theme-toggle" id="theme-toggle">
+                        <div class="theme-toggle-slider">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto p-6">
+            
+    <div class="space-y-8">
+      <!-- Welcome Section -->
+      <div class="text-center mb-8">
+        <h2 class="text-4xl font-bold mb-4" style="color: #78e3fe !important; text-shadow: 0 0 15px rgba(120, 227, 254, 0.6), 0 0 10px rgba(192, 192, 192, 0.8) !important;">Transform Text into Premium Audiobooks</h2>
+        <p class="text-xl max-w-3xl mx-auto" style="color: #78e3fe !important; text-shadow: 0 0 10px rgba(192, 192, 192, 0.8) !important;">
+          <span class="text-white">Create professional audiobooks with AI-powered writing assistance, advanced narration, and voice cloning technology</span>
+        </p>
+      </div>
+
+      <!-- Chapter Creation -->
+      <div class="bg-gray-800 rounded-lg border border-gray-700 p-8 card-glow">
+        <h3 class="text-2xl font-bold mb-6 text-cyan-glow">
+          <i class="fas fa-rocket mr-3"></i>Create Chapter
+        </h3>
+        
+        <form id="chapter-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-cyan-glow mb-2">Book Title *</label>
+              <input type="text" id="book-title" placeholder="Enter your book title..." 
+                class="form-field-glow w-full rounded px-3 py-2 text-white focus:border-cyan-300 focus:shadow-cyan">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-cyan-glow mb-2">Author Name *</label>
+              <input type="text" id="author-name" placeholder="Your name..." 
+                class="form-field-glow w-full rounded px-3 py-2 text-white focus:border-cyan-300 focus:shadow-cyan">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-cyan-glow mb-2">Target Audience</label>
+              <select id="target-audience" class="form-field-glow w-full rounded px-3 py-2 text-white">
+                <option value="">Select audience...</option>
+                <option value="children">Children (5-12)</option>
+                <option value="young-adult">Young Adult (13-18)</option>
+                <option value="adult">Adult (18+)</option>
+                <option value="all-ages">All Ages</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-cyan-glow mb-2">Chapter Selection</label>
+              <select id="chapter-selection" class="form-field-glow w-full rounded px-3 py-2 text-white">
+                <option value="">Select chapters...</option>
+                <option value="3">3 Chapters</option>
+                <option value="5">5 Chapters</option>
+                <option value="8">8 Chapters (Recommended)</option>
+                <option value="10">10 Chapters</option>
+                <option value="12">12 Chapters</option>
+                <option value="15">15 Chapters</option>
+                <option value="20">20 Chapters</option>
+                <option value="25">25 Chapters</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-cyan-glow mb-2">Genre</label>
+              <select id="genre" class="form-field-glow w-full rounded px-3 py-2 text-white">
+                <option value="">Select genre...</option>
+                <optgroup label="Fiction">
+                  <option value="literary-fiction">Literary Fiction</option>
+                  <option value="contemporary-fiction">Contemporary Fiction</option>
+                  <option value="historical-fiction">Historical Fiction</option>
+                </optgroup>
+                <optgroup label="Romance">
+                  <option value="contemporary-romance">Contemporary Romance</option>
+                  <option value="historical-romance">Historical Romance</option>
+                  <option value="paranormal-romance">Paranormal Romance</option>
+                  <option value="romantic-suspense">Romantic Suspense</option>
+                </optgroup>
+                <optgroup label="Mystery & Thriller">
+                  <option value="cozy-mystery">Cozy Mystery</option>
+                  <option value="police-procedural">Police Procedural</option>
+                  <option value="psychological-thriller">Psychological Thriller</option>
+                  <option value="crime-thriller">Crime Thriller</option>
+                </optgroup>
+                <optgroup label="Fantasy">
+                  <option value="epic-fantasy">Epic Fantasy</option>
+                  <option value="urban-fantasy">Urban Fantasy</option>
+                  <option value="dark-fantasy">Dark Fantasy</option>
+                  <option value="paranormal-fantasy">Paranormal Fantasy</option>
+                </optgroup>
+                <optgroup label="Science Fiction">
+                  <option value="hard-sci-fi">Hard Science Fiction</option>
+                  <option value="space-opera">Space Opera</option>
+                  <option value="cyberpunk">Cyberpunk</option>
+                  <option value="dystopian">Dystopian</option>
+                </optgroup>
+                <optgroup label="Non-Fiction">
+                  <option value="biography">Biography</option>
+                  <option value="memoir">Memoir</option>
+                  <option value="self-help">Self Help</option>
+                  <option value="business">Business</option>
+                  <option value="health-fitness">Health & Fitness</option>
+                  <option value="history">History</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-cyan-glow mb-2">Word Count Per Chapter</label>
+              <select id="word-count" class="form-field-glow w-full rounded px-3 py-2 text-white">
+                <option value="">Select word count...</option>
+                <option value="500">500 words (Short)</option>
+                <option value="1000">1,000 words (Standard)</option>
+                <option value="1500">1,500 words (Medium)</option>
+                <option value="2000">2,000 words (Long)</option>
+                <option value="2500">2,500 words (Extended)</option>
+                <option value="3000">3,000 words (Epic)</option>
+                <option value="custom">Custom Length</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-cyan-glow mb-2">Tone/Voice</label>
+              <select id="tone-voice" class="form-field-glow w-full rounded px-3 py-2 text-white">
+                <option value="">Select tone...</option>
+                <optgroup label="Professional">
+                  <option value="professional">Professional</option>
+                  <option value="academic">Academic</option>
+                  <option value="business">Business</option>
+                  <option value="authoritative">Authoritative</option>
+                </optgroup>
+                <optgroup label="Conversational">
+                  <option value="conversational">Conversational</option>
+                  <option value="friendly">Friendly</option>
+                  <option value="casual">Casual</option>
+                  <option value="approachable">Approachable</option>
+                </optgroup>
+                <optgroup label="Creative">
+                  <option value="dramatic">Dramatic</option>
+                  <option value="humorous">Humorous</option>
+                  <option value="whimsical">Whimsical</option>
+                  <option value="poetic">Poetic</option>
+                  <option value="mysterious">Mysterious</option>
+                </optgroup>
+                <optgroup label="Emotional">
+                  <option value="heartwarming">Heartwarming</option>
+                  <option value="inspirational">Inspirational</option>
+                  <option value="melancholic">Melancholic</option>
+                  <option value="intense">Intense</option>
+                  <option value="uplifting">Uplifting</option>
+                </optgroup>
+                <optgroup label="Educational">
+                  <option value="educational">Educational</option>
+                  <option value="informative">Informative</option>
+                  <option value="instructional">Instructional</option>
+                  <option value="explanatory">Explanatory</option>
+                </optgroup>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-cyan-glow mb-2">Narrative Perspective</label>
+              <select id="narrative-perspective" class="form-field-glow w-full rounded px-3 py-2 text-white">
+                <option value="">Select perspective...</option>
+                <option value="first-person">First Person</option>
+                <option value="third-person">Third Person</option>
+                <option value="omniscient">Omniscient</option>
+                <option value="multiple">Multiple Perspectives</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-cyan-glow mb-2">Book Description</label>
+              <textarea id="book-description" placeholder="Describe your book concept, plot, and main themes..." 
+                class="form-field-glow w-full rounded px-3 py-2 text-white h-24 resize-none focus:border-cyan-300 focus:shadow-cyan"></textarea>
+            </div>
+            
+            <button type="submit" id="create-chapter-btn" class="btn-glow w-full text-white py-3 px-6 rounded-lg font-semibold transition-all mt-6" style="background: linear-gradient(135deg, #78e3fe, #5dd8fc); color: #000; box-shadow: 0 0 20px rgba(120, 227, 254, 0.6);">
+              <i class="fas fa-plus mr-2"></i>Create Chapter
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Chapter Planning Section -->
+      <div id="chapter-planning" class="bg-gray-800 rounded-lg border border-gray-700 p-8 card-glow" style="display: none;">
+        <h3 class="text-2xl font-bold mb-6 text-cyan-glow">
+          <i class="fas fa-list mr-3"></i>Chapter Planning
+        </h3>
+        
+        <div id="chapter-outlines" class="space-y-6">
+          <!-- AI-generated chapter outlines will appear here -->
+        </div>
+        
+        <div class="flex gap-4 mt-6">
+          <button id="regenerate-chapters" class="bg-orange-600 hover:bg-orange-500 text-white px-6 py-3 rounded-lg font-semibold transition-all">
+            <i class="fas fa-refresh mr-2"></i>Regenerate Chapters
+          </button>
+          <button id="create-story-btn" class="text-white px-6 py-3 rounded-lg font-semibold transition-all" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);">
+            <i class="fas fa-book mr-2"></i>Create Story
+          </button>
+        </div>
+      </div>
+      
+      <!-- Story Generation Section -->
+      <div id="story-generation" class="bg-gray-800 rounded-lg border border-gray-700 p-8 card-glow" style="display: none;">
+        <h3 class="text-2xl font-bold mb-6 text-cyan-glow">
+          <i class="fas fa-book-open mr-3"></i>Generated Story
+        </h3>
+        
+        <div id="story-content" class="space-y-6">
+          <!-- AI-generated story content will appear here -->
+        </div>
+        
+        <div class="flex gap-4 mt-6">
+          <button id="regenerate-story" class="bg-orange-600 hover:bg-orange-500 text-white px-6 py-3 rounded-lg font-semibold transition-all">
+            <i class="fas fa-refresh mr-2"></i>Regenerate Story
+          </button>
+          <button id="continue-to-workspace" class="text-white px-6 py-3 rounded-lg font-semibold transition-all" style="background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);">
+            <i class="fas fa-arrow-right mr-2"></i>Continue to Workspace
+          </button>
+        </div>
+      </div>
+      
+      <!-- Recent Projects -->
+      <div class="bg-gray-800 rounded-lg border border-gray-700 p-8 card-glow">
+        <h3 class="text-2xl font-bold mb-6 text-cyan-glow">
+          <i class="fas fa-history mr-3"></i>Recent Projects
+        </h3>
+        
+        <div id="projects-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Projects will be loaded dynamically -->
+        </div>
+      </div>
+    </div>
+  
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+        <script>
+        // Essential JavaScript for chapter creation
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Chapter creation form initializing...');
+            
+            // Initialize theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+            } else {
+                document.body.classList.add('dark-theme');
+            }
+            
+            // Setup theme toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                // Update toggle appearance based on current theme
+                function updateToggleAppearance() {
+                    const isLight = document.body.classList.contains('light-theme');
+                    const slider = themeToggle.querySelector('.theme-toggle-slider');
+                    const icon = slider.querySelector('i');
+                    
+                    if (isLight) {
+                        themeToggle.classList.add('light');
+                        icon.className = 'fas fa-sun';
+                    } else {
+                        themeToggle.classList.remove('light');
+                        icon.className = 'fas fa-moon';
+                    }
+                }
+                
+                // Initialize toggle appearance
+                updateToggleAppearance();
+                
+                themeToggle.addEventListener('click', function() {
+                    const body = document.body;
+                    const isDark = body.classList.contains('dark-theme');
+                    if (isDark) {
+                        body.classList.remove('dark-theme');
+                        body.classList.add('light-theme');
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        body.classList.remove('light-theme');
+                        body.classList.add('dark-theme');
+                        localStorage.setItem('theme', 'dark');
+                    }
+                    updateToggleAppearance();
+                });
+            }
+            
+            // Setup chapter creation form
+            const form = document.getElementById('chapter-form');
+            if (form) {
+                form.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    console.log('Chapter form submitted');
+                    
+                    const formData = {
+                        bookTitle: document.getElementById('book-title')?.value || '',
+                        authorName: document.getElementById('author-name')?.value || '',
+                        genre: document.getElementById('genre')?.value || '',
+                        targetAudience: document.getElementById('target-audience')?.value || '',
+                        chapterSelection: document.getElementById('chapter-selection')?.value || '8',
+                        wordCount: document.getElementById('word-count')?.value || '1000',
+                        toneVoice: document.getElementById('tone-voice')?.value || '',
+                        narrativePerspective: document.getElementById('narrative-perspective')?.value || '',
+                        bookDescription: document.getElementById('book-description')?.value || ''
+                    };
+                    
+                    if (!formData.bookTitle.trim()) {
+                        alert('Please enter a book title.');
+                        return;
+                    }
+                    if (!formData.authorName.trim()) {
+                        alert('Please enter the author name.');
+                        return;
+                    }
+                    if (!formData.bookDescription.trim()) {
+                        alert('Please enter a book description.');
+                        return;
+                    }
+                    
+                    const createBtn = document.getElementById('create-chapter-btn');
+                    createBtn.textContent = 'Creating Chapters...';
+                    createBtn.disabled = true;
+                    
+                    try {
+                        const response = await axios.post('/api/chapter/create', formData);
+                        console.log('Chapter response:', response.data);
+                        
+                        if (response.data.success) {
+                            const chapters = response.data.chapters;
+                            displayChapterPlan(chapters);
+                            
+                            // Show demo mode message if applicable
+                            if (response.data.demo_mode) {
+                                const demoAlert = document.createElement('div');
+                                demoAlert.className = 'bg-orange-100 border border-orange-400 text-orange-700 px-4 py-3 rounded mb-4';
+                                demoAlert.innerHTML = '<strong>Demo Mode:</strong> ' + response.data.message;
+                                document.getElementById('chapter-planning').insertBefore(demoAlert, document.getElementById('chapter-outlines'));
+                            }
+                            
+                            document.getElementById('chapter-planning').style.display = 'block';
+                            document.getElementById('chapter-planning').scrollIntoView({ behavior: 'smooth' });
+                        } else {
+                            alert('Failed to create chapters: ' + (response.data.error || 'Unknown error'));
+                        }
+                    } catch (error) {
+                        console.error('Chapter creation error:', error);
+                        alert('Failed to create chapters. Please try again.');
+                    } finally {
+                        createBtn.textContent = 'Create Chapter';
+                        createBtn.disabled = false;
+                    }
+                });
+            }
+            
+            // Setup regenerate chapters button
+            const regenerateBtn = document.getElementById('regenerate-chapters');
+            if (regenerateBtn) {
+                regenerateBtn.addEventListener('click', async function() {
+                    console.log('Regenerate chapters clicked');
+                    
+                    // Get current form data
+                    const formData = {
+                        bookTitle: document.getElementById('book-title')?.value || '',
+                        authorName: document.getElementById('author-name')?.value || '',
+                        genre: document.getElementById('genre')?.value || '',
+                        targetAudience: document.getElementById('target-audience')?.value || '',
+                        chapterSelection: document.getElementById('chapter-selection')?.value || '8',
+                        wordCount: document.getElementById('word-count')?.value || '1000',
+                        toneVoice: document.getElementById('tone-voice')?.value || '',
+                        narrativePerspective: document.getElementById('narrative-perspective')?.value || '',
+                        bookDescription: document.getElementById('book-description')?.value || ''
+                    };
+                    
+                    if (!formData.bookTitle.trim() || !formData.bookDescription.trim()) {
+                        alert('Please fill in the book title and description first.');
+                        return;
+                    }
+                    
+                    regenerateBtn.textContent = 'Regenerating...';
+                    regenerateBtn.disabled = true;
+                    
+                    try {
+                        const response = await axios.post('/api/chapter/create', formData);
+                        console.log('Regenerate response:', response.data);
+                        
+                        if (response.data.success) {
+                            const chapters = response.data.chapters;
+                            displayChapterPlan(chapters);
+                        } else {
+                            alert('Failed to regenerate chapters: ' + response.data.error);
+                        }
+                    } catch (error) {
+                        console.error('Chapter regeneration error:', error);
+                        alert('Failed to regenerate chapters. Please try again.');
+                    } finally {
+                        regenerateBtn.textContent = 'Regenerate Chapters';
+                        regenerateBtn.disabled = false;
+                    }
+                });
+            }
+            
+            // Setup create story button
+            const createStoryBtn = document.getElementById('create-story-btn');
+            if (createStoryBtn) {
+                createStoryBtn.addEventListener('click', async function() {
+                    console.log('Create story clicked');
+                    
+                    // Get all chapter data
+                    const chapterElements = document.querySelectorAll('.chapter-outline-item');
+                    if (chapterElements.length === 0) {
+                        alert('Please create chapters first.');
+                        return;
+                    }
+                    
+                    const chapters = [];
+                    chapterElements.forEach((element, index) => {
+                        const titleInput = element.querySelector('input[data-field="title"]');
+                        const outlineTextarea = element.querySelector('textarea[data-field="outline"]');
+                        
+                        if (titleInput && outlineTextarea) {
+                            chapters.push({
+                                id: index + 1,
+                                title: titleInput.value,
+                                outline: outlineTextarea.value
+                            });
+                        }
+                    });
+                    
+                    createStoryBtn.textContent = 'Creating Story...';
+                    createStoryBtn.disabled = true;
+                    
+                    // Get form data for story generation context
+                    const storyData = {
+                        chapters: chapters,
+                        bookTitle: document.getElementById('book-title')?.value || 'Untitled Book',
+                        genre: document.getElementById('genre')?.value || 'fiction',
+                        wordCount: document.getElementById('word-count')?.value || '1000',
+                        toneVoice: document.getElementById('tone-voice')?.value || 'engaging',
+                        narrativePerspective: document.getElementById('narrative-perspective')?.value || 'third-person'
+                    };
+                    
+                    try {
+                        const response = await axios.post('/api/story/generate', storyData);
+                        console.log('Story response:', response.data);
+                        
+                        if (response.data.success) {
+                            displayStoryContent(response.data.story);
+                            
+                            // Show demo mode message if applicable
+                            if (response.data.demo_mode) {
+                                const demoAlert = document.createElement('div');
+                                demoAlert.className = 'bg-orange-100 border border-orange-400 text-orange-700 px-4 py-3 rounded mb-4';
+                                demoAlert.innerHTML = '<strong>Demo Mode:</strong> ' + response.data.message;
+                                document.getElementById('story-generation').insertBefore(demoAlert, document.getElementById('story-content'));
+                            }
+                            
+                            document.getElementById('story-generation').style.display = 'block';
+                            document.getElementById('story-generation').scrollIntoView({ behavior: 'smooth' });
+                        } else {
+                            alert('Failed to create story: ' + (response.data.error || 'Unknown error'));
+                        }
+                    } catch (error) {
+                        console.error('Story creation error:', error);
+                        alert('Failed to create story. Please try again.');
+                    } finally {
+                        createStoryBtn.textContent = 'Create Story';
+                        createStoryBtn.disabled = false;
+                    }
+                });
+            }
+            
+            // Setup regenerate story button
+            const regenerateStoryBtn = document.getElementById('regenerate-story');
+            if (regenerateStoryBtn) {
+                regenerateStoryBtn.addEventListener('click', async function() {
+                    console.log('Regenerate story clicked');
+                    
+                    // Get all chapter data again
+                    const chapterElements = document.querySelectorAll('.chapter-outline-item');
+                    if (chapterElements.length === 0) {
+                        alert('No chapters available for story regeneration.');
+                        return;
+                    }
+                    
+                    const chapters = [];
+                    chapterElements.forEach((element, index) => {
+                        const titleInput = element.querySelector('input[data-field="title"]');
+                        const outlineTextarea = element.querySelector('textarea[data-field="outline"]');
+                        
+                        if (titleInput && outlineTextarea) {
+                            chapters.push({
+                                id: index + 1,
+                                title: titleInput.value,
+                                outline: outlineTextarea.value
+                            });
+                        }
+                    });
+                    
+                    regenerateStoryBtn.textContent = 'Regenerating...';
+                    regenerateStoryBtn.disabled = true;
+                    
+                    // Get form data for story regeneration context
+                    const storyData = {
+                        chapters: chapters,
+                        bookTitle: document.getElementById('book-title')?.value || 'Untitled Book',
+                        genre: document.getElementById('genre')?.value || 'fiction',
+                        toneVoice: document.getElementById('tone-voice')?.value || 'engaging',
+                        narrativePerspective: document.getElementById('narrative-perspective')?.value || 'third-person'
+                    };
+                    
+                    try {
+                        const response = await axios.post('/api/story/generate', storyData);
+                        console.log('Regenerate story response:', response.data);
+                        
+                        if (response.data.success) {
+                            displayStoryContent(response.data.story);
+                            
+                            // Show demo mode message if applicable
+                            if (response.data.demo_mode) {
+                                const existingAlert = document.querySelector('#story-generation .bg-orange-100');
+                                if (!existingAlert) {
+                                    const demoAlert = document.createElement('div');
+                                    demoAlert.className = 'bg-orange-100 border border-orange-400 text-orange-700 px-4 py-3 rounded mb-4';
+                                    demoAlert.innerHTML = '<strong>Demo Mode:</strong> ' + response.data.message;
+                                    document.getElementById('story-generation').insertBefore(demoAlert, document.getElementById('story-content'));
+                                }
+                            }
+                        } else {
+                            alert('Failed to regenerate story: ' + (response.data.error || 'Unknown error'));
+                        }
+                    } catch (error) {
+                        console.error('Story regeneration error:', error);
+                        alert('Failed to regenerate story. Please try again.');
+                    } finally {
+                        regenerateStoryBtn.textContent = 'Regenerate Story';
+                        regenerateStoryBtn.disabled = false;
+                    }
+                });
+            }
+            
+            // Setup continue to workspace button
+            const continueToWorkspaceBtn = document.getElementById('continue-to-workspace');
+            if (continueToWorkspaceBtn) {
+                continueToWorkspaceBtn.addEventListener('click', function() {
+                    console.log('Continue to workspace clicked');
+                    
+                    // Get the generated story content
+                    const storyTextarea = document.getElementById('generated-story-text');
+                    if (!storyTextarea || !storyTextarea.value.trim()) {
+                        alert('No story content available to continue with.');
+                        return;
+                    }
+                    
+                    // Store story content in localStorage for workspace
+                    const storyData = {
+                        content: storyTextarea.value,
+                        bookTitle: document.getElementById('book-title')?.value || 'Untitled Book',
+                        author: document.getElementById('author-name')?.value || 'Unknown Author',
+                        genre: document.getElementById('genre')?.value || 'fiction',
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    localStorage.setItem('workspace-story', JSON.stringify(storyData));
+                    
+                    // Redirect to workspace
+                    window.location.href = '/workspace';
+                });
+            }
+            
+            function displayChapterPlan(chapters) {
+                const container = document.getElementById('chapter-outlines');
+                if (!container) return;
+                
+                container.innerHTML = '';
+                
+                chapters.forEach((chapter, index) => {
+                    const chapterElement = document.createElement('div');
+                    chapterElement.className = 'chapter-outline-item bg-gray-700 p-6 rounded-lg border border-gray-600 mb-4';
+                    chapterElement.innerHTML = `
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-cyan-400 mb-2">Chapter ${chapter.id} Title</label>
+                            <input type="text" 
+                                   value="${chapter.title}" 
+                                   class="form-field-glow w-full rounded px-3 py-2" 
+                                   style="background: #4a5568 !important; color: #ffffff !important;" 
+                                   data-chapter-id="${chapter.id}" 
+                                   data-field="title">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-cyan-400 mb-2">Chapter Outline</label>
+                            <textarea class="form-field-glow w-full rounded px-3 py-2 h-24 resize-none" 
+                                      style="background: #4a5568 !important; color: #ffffff !important;" 
+                                      data-chapter-id="${chapter.id}" 
+                                      data-field="outline">${chapter.outline}</textarea>
+                        </div>
+                    `;
+                    container.appendChild(chapterElement);
+                });
+            }
+            
+            function displayStoryContent(story) {
+                const container = document.getElementById('story-content');
+                if (!container) return;
+                
+                // Calculate initial word count
+                const wordCount = countWords(story);
+                
+                container.innerHTML = `
+                    <div class="bg-gray-700 p-6 rounded-lg border border-gray-600">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-cyan-400 mb-2">
+                                <i class="fas fa-edit mr-2"></i>Generated Story (Editable)
+                            </label>
+                            <textarea id="generated-story-text" 
+                                      class="form-field-glow w-full rounded px-4 py-3 h-96 resize-vertical font-mono text-sm leading-relaxed" 
+                                      style="background: #4a5568 !important; color: #ffffff !important;" 
+                                      placeholder="Your AI-generated story will appear here...">${story}</textarea>
+                        </div>
+                        <div class="text-sm text-gray-400 mb-4">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            You can edit the generated story above. Use the buttons below to regenerate or continue to workspace.
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="text-gray-400">
+                                <i class="fas fa-chart-bar mr-1"></i>Story Statistics
+                            </div>
+                            <div class="flex space-x-4">
+                                <span class="text-cyan-400 font-semibold">
+                                    <i class="fas fa-file-word mr-1"></i>
+                                    <span id="story-word-count">${wordCount}</span> words
+                                </span>
+                                <span class="text-gray-500">
+                                    <i class="fas fa-font mr-1"></i>
+                                    <span id="story-char-count">${story.length}</span> characters
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Add real-time word count updating
+                const textarea = document.getElementById('generated-story-text');
+                if (textarea) {
+                    textarea.addEventListener('input', function() {
+                        const text = this.value;
+                        const words = countWords(text);
+                        const chars = text.length;
+                        
+                        document.getElementById('story-word-count').textContent = words;
+                        document.getElementById('story-char-count').textContent = chars;
+                    });
+                }
+            }
+            
+            // Helper function to accurately count words
+            function countWords(text) {
+                if (!text || text.trim() === '') return 0;
+                
+                // Remove extra whitespace and split by whitespace
+                const words = text.trim().split(/s+/);
+                
+                // Filter out empty strings and count actual words
+                return words.filter(word => word.length > 0).length;
+            }
+            
+            // Workspace-specific functionality
+            if (window.location.pathname === '/workspace') {
+                console.log('Workspace page loaded, checking for story data...');
+                
+                // Load story content from localStorage into manuscript editor
+                const storyData = localStorage.getItem('workspace-story');
+                if (storyData) {
+                    try {
+                        const parsedData = JSON.parse(storyData);
+                        console.log('Story data found:', parsedData);
+                        
+                        // Populate manuscript editor with story content
+                        const manuscriptEditor = document.getElementById('manuscript-editor');
+                        const chapterTitle = document.getElementById('chapter-title');
+                        
+                        if (manuscriptEditor && parsedData.content) {
+                            manuscriptEditor.value = parsedData.content;
+                            console.log('Story content loaded into manuscript editor');
+                        }
+                        
+                        if (chapterTitle && parsedData.bookTitle) {
+                            chapterTitle.value = parsedData.bookTitle;
+                            console.log('Book title loaded into chapter title field');
+                        }
+                        
+                        // Add visual feedback that content was loaded
+                        const saveButton = document.getElementById('save-story-btn');
+                        if (saveButton) {
+                            saveButton.innerHTML = '<i class="fas fa-check mr-1"></i>Story Loaded';
+                            saveButton.classList.add('bg-green-600', 'hover:bg-green-500');
+                            setTimeout(() => {
+                                saveButton.innerHTML = '<i class="fas fa-save mr-1"></i>Save Story';
+                                saveButton.classList.remove('bg-green-600', 'hover:bg-green-500');
+                            }, 3000);
+                        }
+                        
+                        // Optional: Clear the localStorage after loading to prevent re-loading
+                        // localStorage.removeItem('workspace-story');
+                        
+                    } catch (error) {
+                        console.error('Error parsing story data:', error);
+                    }
+                } else {
+                    console.log('No story data found in localStorage');
+                }
+                
+                // Add save functionality for manuscript editor
+                const saveBtn = document.getElementById('save-story-btn');
+                if (saveBtn) {
+                    saveBtn.addEventListener('click', function() {
+                        const manuscriptEditor = document.getElementById('manuscript-editor');
+                        const chapterTitle = document.getElementById('chapter-title');
+                        
+                        if (manuscriptEditor) {
+                            const savedStory = {
+                                content: manuscriptEditor.value,
+                                title: chapterTitle?.value || 'Untitled Story',
+                                timestamp: new Date().toISOString(),
+                                wordCount: countWords(manuscriptEditor.value)
+                            };
+                            
+                            localStorage.setItem('saved-manuscript', JSON.stringify(savedStory));
+                            
+                            // Visual feedback
+                            this.innerHTML = '<i class="fas fa-check mr-1"></i>Saved!';
+                            this.classList.add('bg-green-600', 'hover:bg-green-500');
+                            setTimeout(() => {
+                                this.innerHTML = '<i class="fas fa-save mr-1"></i>Save Story';
+                                this.classList.remove('bg-green-600', 'hover:bg-green-500');
+                            }, 2000);
+                        }
+                    });
+                }
+            }
+        });
+        </script>
+    </body>
+    </html>
+  
